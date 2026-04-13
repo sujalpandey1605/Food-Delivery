@@ -211,14 +211,19 @@ class ApiClient extends GetxService {
       request: Request(headers: response.request!.headers, method: response.request!.method, url: response.request!.url),
       headers: response.headers, statusCode: response.statusCode, statusText: response.reasonPhrase,
     );
-    if(response0.statusCode != 200 && response0.body != null && response0.body is Map) {
-      if(response0.body.containsKey('errors') && response0.body['errors'] != null) {
+    if (response.statusCode == 200) {
+      return response0;
+    } else if (response.statusCode == -1) {
+      return Response(statusCode: 504, statusText: 'connection_timed_out'.tr);
+    } else {
+      if (response0.body != null && response0.body is Map && response0.body.containsKey('errors') && response0.body['errors'] != null) {
         ErrorResponse errorResponse = ErrorResponse.fromJson(response0.body);
         response0 = Response(statusCode: response0.statusCode, body: response0.body, statusText: errorResponse.errors![0].message);
-      }else if(response0.body.containsKey('message')) {
+      }else if(response0.body != null && response0.body is Map && response0.body.containsKey('message')) {
         response0 = Response(statusCode: response0.statusCode, body: response0.body, statusText: response0.body['message']);
       }
-    }else if(response0.statusCode != 200 && response0.body == null) {
+    }
+    if(response0.statusCode != 200 && response0.body == null) {
       response0 = Response(statusCode: 0, statusText: noInternetMessage);
     }
     if(kDebugMode) {

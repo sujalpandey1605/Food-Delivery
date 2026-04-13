@@ -191,12 +191,15 @@ class LocationController extends GetxController implements GetxService {
       return;
     }
 
-    ZoneResponseModel response = await getZone(AddressHelper.getUserAddressFromSharedPref()!.latitude, AddressHelper.getUserAddressFromSharedPref()!.longitude, false, updateInAddress: true);
+    AddressModel? storedAddress = AddressHelper.getUserAddressFromSharedPref();
+    if(storedAddress == null || storedAddress.latitude == null) return;
+
+    ZoneResponseModel response = await getZone(storedAddress.latitude, storedAddress.longitude, false, updateInAddress: true);
     if(response.zoneIds.isEmpty) {
-      await AddressHelper.saveUserAddressInSharedPref(AddressModel());
+      AddressHelper.clearAddressFromSharedPref();
       Get.toNamed(RouteHelper.getAccessLocationRoute(RouteHelper.splash));
     } else {
-      AddressModel address = AddressHelper.getUserAddressFromSharedPref()!;
+      AddressModel address = storedAddress;
       address.zoneId = response.zoneIds[0];
       address.zoneIds = [];
       address.zoneIds!.addAll(response.zoneIds);
@@ -247,8 +250,12 @@ class LocationController extends GetxController implements GetxService {
 
   void _prepareZoneData(AddressModel address, bool fromSignUp, String? route, bool canRoute, bool isDesktop) async {
 
-    bool hasInternet = await checkInternet();
-    if (!hasInternet) {
+    if (kDebugMode) {
+      print('======== Preparing Zone for: ${address.latitude} / ${address.longitude}');
+    }
+
+    if(address.latitude == null || address.longitude == null) {
+      showCustomSnackBar('invalid_location_detected'.tr);
       return;
     }
 

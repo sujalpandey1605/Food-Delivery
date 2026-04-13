@@ -240,8 +240,8 @@ class _PickMapScreenState extends State<PickMapScreen> {
           latitude: locationController.pickPosition.latitude.toString(),
           longitude: locationController.pickPosition.longitude.toString(),
           addressType: 'others', address: locationController.pickAddress,
-          contactPersonName: AddressHelper.getUserAddressFromSharedPref()!.contactPersonName,
-          contactPersonNumber: AddressHelper.getUserAddressFromSharedPref()!.contactPersonNumber,
+          contactPersonName: AddressHelper.getUserAddressFromSharedPref()?.contactPersonName,
+          contactPersonNumber: AddressHelper.getUserAddressFromSharedPref()?.contactPersonNumber,
         );
         widget.onPicked!(address);
         Get.back();

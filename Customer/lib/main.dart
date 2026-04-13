@@ -43,20 +43,21 @@ Future<void> main() async {
 
   if(GetPlatform.isWeb){
     await Firebase.initializeApp(options: const FirebaseOptions(
-        apiKey: "AIzaSyDiXjJJZPHLIfBer5tBWnCuBi705r4BdQ8",
-        authDomain: "pr-2602-048---lagech.firebaseapp.com",
-        projectId: "pr-2602-048---lagech",
-        storageBucket: "pr-2602-048---lagech.firebasestorage.app",
-        messagingSenderId: "853137767775",
-        appId: "1:853137767775:web:95992d5b786d3f0c99caea"
+        apiKey: "AIzaSyBnS0v4sVrGSzZv91bRrQs9pxHez9RASDw",
+        authDomain: "talabego.firebaseapp.com",
+        projectId: "talabego",
+        storageBucket: "talabego.firebasestorage.app",
+        messagingSenderId: "924347123755",
+        appId: "1:924347123755:web:9b6dd6ad47016b85fb826e"
     ));
   } else if(GetPlatform.isAndroid) {
     await Firebase.initializeApp(
       options: const FirebaseOptions(
-        apiKey: "AIzaSyDiXjJJZPHLIfBer5tBWnCuBi705r4BdQ8",
-        appId: "1:853137767775:android:538bc44a93047e3499caea",
-        messagingSenderId: "853137767775",
-        projectId: "pr-2602-048---lagech",
+        apiKey: "AIzaSyAsiA2jiEBnoLT-xeU0qVYRT9lpYJv_2SM",
+        appId: "1:924347123755:android:cc505f87ccb9bc16fb826e",
+        messagingSenderId: "924347123755",
+        projectId: "talabego",
+        storageBucket: "talabego.firebasestorage.app",
       ),
     );
   } else {
@@ -99,18 +100,19 @@ class MyApp extends StatefulWidget {
 }
 
 class _MyAppState extends State<MyApp> {
+@override
+void initState() {
+  super.initState();
 
-  @override
-  void initState() {
-    super.initState();
-
+  WidgetsBinding.instance.addPostFrameCallback((_) {
     _route();
-  }
+  });
+}
 
   void _route() async {
     if(GetPlatform.isWeb) {
        Get.find<SplashController>().initSharedData();
-      if(AddressHelper.getUserAddressFromSharedPref() != null && AddressHelper.getUserAddressFromSharedPref()!.zoneIds == null) {
+      if(AddressHelper.getUserAddressFromSharedPref() != null && AddressHelper.getUserAddressFromSharedPref()!.zoneIds == null && AddressHelper.getUserAddressFromSharedPref()!.zoneId == null) {
         Get.find<AuthController>().clearSharedAddress();
       }
 
@@ -131,7 +133,7 @@ class _MyAppState extends State<MyApp> {
     return GetBuilder<ThemeController>(builder: (themeController) {
       return GetBuilder<LocalizationController>(builder: (localizeController) {
         return GetBuilder<SplashController>(builder: (splashController) {
-          return (GetPlatform.isWeb && splashController.configModel == null) ? const SizedBox() : GetMaterialApp(
+          return GetMaterialApp(
             title: AppConstants.appName,
             debugShowCheckedModeBanner: false,
             navigatorKey: Get.key,
@@ -147,7 +149,7 @@ class _MyAppState extends State<MyApp> {
             defaultTransition: Transition.topLevel,
             transitionDuration: const Duration(milliseconds: 500),
             builder: (BuildContext context, widget) {
-              return MediaQuery(data: MediaQuery.of(context).copyWith(textScaler: const TextScaler.linear(1)), child: Material(
+              return (GetPlatform.isWeb && splashController.configModel == null) ? const Center(child: CircularProgressIndicator()) : MediaQuery(data: MediaQuery.of(context).copyWith(textScaler: const TextScaler.linear(1)), child: Material(
                 child: SafeArea(
                   top: false, bottom: GetPlatform.isAndroid,
                   child: Stack(children: [
